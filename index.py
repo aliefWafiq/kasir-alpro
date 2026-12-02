@@ -4,15 +4,18 @@ from rich.panel import Panel
 from rich.prompt import Confirm
 from rich.table import Table
 from rich.text import Text
-from function import ask_panel, menu_kasir, print_data_struk
+from function import ask_panel, menu_kasir, print_data_struk, check_json
 import json
 
+check_json()
 console = Console()
 
+with open("data.json", "r") as f:
+    data_kasir = json.load(f)
+
 total = 0
-total_customer = 1
+total_customer = data_kasir["total_customer"]
 total_barang = 0
-json_data = {}
 
 while True:
     console.clear()
@@ -38,8 +41,8 @@ while True:
             customer = "customer" + str(total_customer)
             barang = "barang" + str(total_barang)
 
-            if customer not in json_data:
-                json_data[customer] = {
+            if customer not in data_kasir["data_customer"]:
+                data_kasir["data_customer"][customer] = {
                     barang: {
                         "nama": menu[1]["nama"],
                         "jumlah": menu[1]["jumlah"],
@@ -47,24 +50,23 @@ while True:
                     }
                 }
             else:
-                json_data[customer][barang] = {
+                data_kasir["data_customer"][customer][barang] = {
                     "nama": menu[1]["nama"],
                     "jumlah": menu[1]["jumlah"],
                     "harga": menu[1]["harga"]
                 }
 
-            history = json.dumps(json_data, indent=4)
+            history = json.dumps(data_kasir, indent=4)
             with open("data.json", "w") as f:
                 f.write(history)
 
             if not Confirm.ask("Masih ada barang lain?"):
                 total_customer += 1
-                json_data[customer].update({"total": total})
-                append_total = json.dumps(json_data, indent=4)
+                data_kasir["total_customer"] = total_customer
+                data_kasir["data_customer"][customer].update({"total": total})
+                append_total = json.dumps(data_kasir, indent=4)
                 with open("data.json", "w") as f:
                     f.write(append_total)
-                with open("data.json", "r") as f:
-                    data_struk = json.load(f)
 
                 console.print(
                     Panel(
@@ -77,7 +79,7 @@ while True:
 
                 console.print(
                     Panel(
-                        Text.from_markup(f"{print_data_struk(data_struk)}"),
+                        Text.from_markup(f"{print_data_struk(data_kasir["data_customer"][customer])}"),
                         border_style="green",
                         padding=(1, 1),
                         width=40
@@ -86,7 +88,7 @@ while True:
 
                 console.print(
                     Panel(
-                        Text.from_markup(f"Total Belanja: [bold green]{data_struk[customer]['total']}[/bold green]"),
+                        Text.from_markup(f"Total Belanja: [bold green]{data_kasir["data_customer"][customer]['total']}[/bold green]"),
                         border_style="green",
                         padding=(1, 3),
                         width=40
@@ -100,8 +102,6 @@ while True:
     elif menu == 2:
         while True:
             console.clear()
-            with open("data.json", "r") as f:
-                data_struk = json.load(f)
             
             tabel = Table(box=box.ROUNDED, title="Laporan Transaksi")
             tabel.add_column("No", style="cyan")
@@ -113,19 +113,19 @@ while True:
             no = 0
             total_keseluruhan = 0
 
-            for item in data_struk:
+            for item in data_kasir["data_customer"]:
                 if item.startswith('customer'):
-                    for barang in data_struk[item]:
+                    for barang in data_kasir["data_customer"][item]:
                         no += 1
                         if barang != "total":
                             tabel.add_row(
                                 str(no),
-                                f"Customer {str(list(data_struk.keys()).index(item) + 1)}",
-                                data_struk[item][barang]['nama'],
-                                str(data_struk[item][barang]['jumlah']),
-                                str(data_struk[item][barang]['harga'])
+                                f"Customer {str(list(data_kasir["data_customer"].keys()).index(item) + 1)}",
+                                data_kasir["data_customer"][item][barang]['nama'],
+                                str(data_kasir["data_customer"][item][barang]['jumlah']),
+                                str(data_kasir["data_customer"][item][barang]['harga'])
                         )
-                total_keseluruhan += data_struk[item]["total"]
+                total_keseluruhan += data_kasir["data_customer"][item]["total"]
 
             console.print(tabel)
             console.print(
@@ -139,3 +139,6 @@ while True:
 
             input("\nTekan Enter untuk kembali ke menu utama...")
             break
+    else:
+        console.print("\n[red]Menu tidak valid! Silahkan pilih menu yang tersedia.[/red]")
+        input("\nTekan Enter untuk kembali ke menu utama...")

@@ -1,23 +1,108 @@
 {
-    "customer1": {
-        "barang1": {
-            "nama": "gpu",
-            "jumlah": 1,
-            "harga": 12000000
+    "total_customer": 12,
+    "data_customer": {
+        "customer1": {
+            "barang1": {
+                "nama": "tes",
+                "jumlah": 1,
+                "harga": 1
+            },
+            "barang2": {
+                "nama": "tes2",
+                "jumlah": 1,
+                "harga": 1
+            },
+            "total": 2
         },
-        "barang2": {
-            "nama": "cpu",
-            "jumlah": 1,
-            "harga": 5000000
+        "customer2": {
+            "barang1": {
+                "nama": "tes3",
+                "jumlah": 1,
+                "harga": 2
+            },
+            "barang2": {
+                "nama": "tes3",
+                "jumlah": 1,
+                "harga": 2
+            },
+            "total": 4
         },
-        "total": 17000000
-    },
-    "customer2": {
-        "barang1": {
-            "nama": "monitor",
-            "jumlah": 1,
-            "harga": 2000000
+        "customer3": {
+            "barang1": {
+                "nama": "gpu",
+                "jumlah": 1,
+                "harga": 12000000
+            },
+            "total": 12000000
         },
-        "total": 2000000
+        "customer4": {
+            "barang1": {
+                "nama": "tes6",
+                "jumlah": 1,
+                "harga": 1
+            },
+            "total": 1
+        },
+        "customer5": {
+            "barang1": {
+                "nama": "tes7",
+                "jumlah": 1,
+                "harga": 1
+            },
+            "total": 1
+        },
+        "customer6": {
+            "barang1": {
+                "nama": "tes8",
+                "jumlah": 1,
+                "harga": 1
+            },
+            "total": 1
+        },
+        "customer7": {
+            "barang1": {
+                "nama": "tes9",
+                "jumlah": 1,
+                "harga": 1
+            },
+            "total": 1
+        },
+        "customer8": {
+            "barang1": {
+                "nama": "monitor",
+                "jumlah": 1,
+                "harga": 2000000
+            },
+            "barang2": {
+                "nama": "keyboard",
+                "jumlah": 1,
+                "harga": 500000
+            },
+            "total": 2500000
+        },
+        "customer9": {
+            "barang1": {
+                "nama": "tess",
+                "jumlah": 2,
+                "harga": 10000
+            },
+            "total": 20000
+        },
+        "customer10": {
+            "barang1": {
+                "nama": "qwe",
+                "jumlah": 1,
+                "harga": 2
+            },
+            "total": 2
+        },
+        "customer11": {
+            "barang1": {
+                "nama": "laptop axioo hype 7",
+                "jumlah": 1,
+                "harga": 7200000
+            },
+            "total": 7200000
+        }
     }
 }

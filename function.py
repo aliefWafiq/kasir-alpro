@@ -1,7 +1,18 @@
 from rich.console import Console
 from rich.panel import Panel
+import os
+import json
 
 console = Console()
+
+def check_json():
+    config_json = {
+        "total_customer": 1,
+        "data_customer": {}
+    }
+    if not os.path.exists("data.json"):
+        with open("data.json", "w") as f:
+            json.dump(config_json, f)
 
 def count_total(nama: str, jumlah: int, harga: int, total: int) -> int:
     total = jumlah * harga
@@ -33,9 +44,7 @@ def menu_kasir(total: int) -> int:
 def print_data_struk(data_struk: dict):
     data = ""
     for item in data_struk:
-        if item.startswith('customer'):
-            for barang in data_struk[item]:
-                if barang != "total":
-                    data += f"{data_struk[item][barang]['nama']} {data_struk[item][barang]['jumlah']} {data_struk[item][barang]['harga']}\n"
+        if item != "total":
+            data += f"{data_struk[item]['nama']} {data_struk[item]['jumlah']} {data_struk[item]['harga']}\n"
 
     return data
