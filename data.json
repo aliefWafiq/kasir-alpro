@@ -1,0 +1,23 @@
+{
+    "customer1": {
+        "barang1": {
+            "nama": "gpu",
+            "jumlah": 1,
+            "harga": 12000000
+        },
+        "barang2": {
+            "nama": "cpu",
+            "jumlah": 1,
+            "harga": 5000000
+        },
+        "total": 17000000
+    },
+    "customer2": {
+        "barang1": {
+            "nama": "monitor",
+            "jumlah": 1,
+            "harga": 2000000
+        },
+        "total": 2000000
+    }
+}

@@ -1,6 +1,5 @@
 from rich.console import Console
 from rich.panel import Panel
-from rich.prompt import Confirm
 
 console = Console()
 
@@ -17,15 +16,26 @@ def ask_panel(question: str, data_type: type) -> str:
         return ask_panel(question, data_type)
 
 def menu_kasir(total: int) -> int:
+    data = {}
     nama = ask_panel("Masukkan nama barang", str)
     jumlah = ask_panel("Masukkan jumlah barang", int)
-    harga = ask_panel("Masukkan harga barang", int)
+    harga = ask_panel("Masukkan harga satuan barang", int)
 
     total_sekarang = count_total(nama, jumlah, harga, total)
     total += total_sekarang
 
-    console.print(
-        Panel(f"Total harga: [bold green]{total}[/bold green]", title="Hasil", border_style="green", width=40)
-    )
+    data["nama"] = nama
+    data["jumlah"] = jumlah
+    data["harga"] = harga
 
-    return total
+    return (total, data)
+
+def print_data_struk(data_struk: dict):
+    data = ""
+    for item in data_struk:
+        if item.startswith('customer'):
+            for barang in data_struk[item]:
+                if barang != "total":
+                    data += f"{data_struk[item][barang]['nama']} {data_struk[item][barang]['jumlah']} {data_struk[item][barang]['harga']}\n"
+
+    return data
